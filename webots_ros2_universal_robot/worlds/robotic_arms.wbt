@@ -187,7 +187,7 @@ Irb4600-40 {
   controller "<extern>"
   handSlot [
     DistanceSensor {
-      translation 0 0 0.05
+      translation 0 0 0.1
       rotation 0 1 0 -1.5707953071795862
       name "object_present_sensor"
       lookupTable [
@@ -196,7 +196,7 @@ Irb4600-40 {
       ]
     }
     Robotiq3fGripper {
-      translation 0 0 -0.0100001
+      translation 0 0 0.0399999
       rotation 0 0.70710528118436 0.707108281185553 3.14159
     }
   ]

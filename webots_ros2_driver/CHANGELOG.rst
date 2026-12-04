@@ -2,6 +2,18 @@
 Changelog for package webots_ros2_driver
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2027.0.0 (2026-12-04)
+------------------
+* Added support for Webots R2027a: synchronized libcontroller and upgraded the minimum required Webots version.
+* Fixed the path to the Webots executable on WSL, as Webots R2027a for Windows is built in the MSYS2 UCRT64 environment.
+* Added the ability to build on macOS against the controller libraries of a prebuilt Webots.
+* Added `LaunchConfiguration` support for the `WebotsLauncher` arguments.
+* Fixed ROS 2 Lyrical builds.
+* Fixed the angle ordering and range alignment of the `LaserScan` messages.
+* Fixed the lookup table range check of the light sensor variance.
+* Fixed the detection of the host IP address on WSL by using the default gateway.
+* Set the status of the `NavSatFix` messages published by the GPS.
+
 2025.0.1 (2025-07-14)
 ------------------
 * Replaces ament_target_dependencies with target_link_libraries.

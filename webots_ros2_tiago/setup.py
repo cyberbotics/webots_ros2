@@ -32,7 +32,7 @@ data_files.append(('share/' + package_name + '/worlds', [
 
 setup(
     name=package_name,
-    version='2025.0.1',
+    version='2027.0.0',
     packages=[],
     data_files=data_files,
     install_requires=['setuptools', 'launch'],

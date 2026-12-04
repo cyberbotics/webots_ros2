@@ -13,12 +13,12 @@ curl -sSL https://get.docker.com | sh && sudo usermod -aG docker $USER
 
 You need to build & run the container only the first time:
 ```bash
-ROS_DISTRO=jazzy ROS_TESTING=0 WEBOTS_VERSION=2025a make build run exec
+ROS_DISTRO=jazzy ROS_TESTING=0 WEBOTS_VERSION=2027a make build run exec
 ```
 
 if you want to test a nightly build:
 ```bash
-ROS_DISTRO=jazzy ROS_TESTING=0 WEBOTS_VERSION=nightly_25_12_2024/webots_2025a make build run exec
+ROS_DISTRO=jazzy ROS_TESTING=0 WEBOTS_VERSION=nightly_3_12_2026/webots_2027a make build run exec
 ```
 
 After that, you can just attach to the container with:

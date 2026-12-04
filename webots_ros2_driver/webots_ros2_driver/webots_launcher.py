@@ -90,7 +90,9 @@ class WebotsLauncher(ExecuteProcess):
                 handle_webots_installation()
                 webots_path = get_webots_home()
             if self.__is_wsl:
-                webots_path = os.path.join(webots_path, 'msys64', 'mingw64', 'bin', 'webots.exe')
+                # Since R2027a, Webots for Windows is built in the MSYS2 UCRT64 environment instead of MINGW64
+                msys_environment = 'ucrt64' if os.path.isdir(os.path.join(webots_path, 'msys64', 'ucrt64')) else 'mingw64'
+                webots_path = os.path.join(webots_path, 'msys64', msys_environment, 'bin', 'webots.exe')
             else:
                 webots_path = os.path.join(webots_path, 'webots')
         else:

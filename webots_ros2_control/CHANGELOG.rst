@@ -2,6 +2,10 @@
 Changelog for package webots_ros2_control
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2027.0.0 (2026-12-04)
+------------------
+* Fixed ROS 2 Lyrical builds.
+
 2025.0.1 (2025-07-14)
 ------------------
 * Replaces ament_target_dependencies with target_link_libraries.

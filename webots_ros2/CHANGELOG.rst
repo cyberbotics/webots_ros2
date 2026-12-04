@@ -2,6 +2,12 @@
 Changelog for package webots_ros2
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2027.0.0 (2026-12-04)
+------------------
+* Added support for Webots R2027a.
+* Fixed ROS 2 Lyrical builds.
+* Replaced the deprecated `tests_require` with `extras_require` in the Python packages.
+
 2025.0.0 (2025-XX-XX)
 ------------------
 * Created webots_ros2_husarion package.

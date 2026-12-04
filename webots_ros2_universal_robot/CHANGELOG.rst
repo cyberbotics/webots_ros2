@@ -2,6 +2,10 @@
 Changelog for package webots_ros2_universal_robot
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2027.0.0 (2026-12-04)
+------------------
+* Moved the gripper and the distance sensor of the ABB IRB 4600 in the `robotic_arms.wbt` world to follow the new `handSlot` position of Webots R2027a.
+
 2023.1.3 (2024-08-07)
 ------------------
 * Fixed passing the `robot_description` parameter to ros2_control.

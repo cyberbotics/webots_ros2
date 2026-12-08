@@ -20,7 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      AFTER_INIT: ./scripts/ci_after_init.bash ${ROS_DISTRO} ${ROS_REPO}
+      # the last argument is the Webots branch whose nightly build is tested
+      AFTER_INIT: ./scripts/ci_after_init.bash ${ROS_DISTRO} ${ROS_REPO} ${{ github.base_ref == 'develop' && 'develop' || 'master' }}
       BEFORE_INIT_EMBED: source scripts/ci_before_init_embed.bash ${ROS_DISTRO}
       DOCKER_RUN_OPTS: -v /artifacts:/tmp/artifacts
     steps:

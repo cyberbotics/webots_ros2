@@ -2,8 +2,11 @@
 
 ROS_DISTRO=$1
 ROS_REPO=$2
+# Webots branch whose nightly build is tested
+WEBOTS_NIGHTLY_BRANCH=${3:-master}
 
 WEBOTS_VERSION="R${WEBOTS_RELEASE_VERSION}"
+WEBOTS_PACKAGE="webots_${WEBOTS_RELEASE_VERSION}_amd64.deb"
 
 if [ "${TEST_WITH_WEBOTS_NIGTHLY}" == "1" ]; then
     # Take the latest nightly build
@@ -15,11 +18,13 @@ if [ "${TEST_WITH_WEBOTS_NIGTHLY}" == "1" ]; then
     fi
     NIGHTLY_DATE=`date --date="${LAST_NIGHTLY_DAY_OLD} day ago" +"%-d_%-m_%Y"`
     WEBOTS_VERSION="nightly_${NIGHTLY_DATE}"
+    # The nightly packages are named after the branch they are built from
+    WEBOTS_PACKAGE="webots_${WEBOTS_RELEASE_VERSION}-${WEBOTS_NIGHTLY_BRANCH}_amd64.deb"
 fi
 
 apt update > /dev/null
 apt install -y wget dialog apt-utils psmisc lsb-release git > /dev/null
-wget https://github.com/cyberbotics/webots/releases/download/${WEBOTS_VERSION}/webots_${WEBOTS_RELEASE_VERSION}_amd64.deb -O /tmp/webots.deb > /dev/null
+wget https://github.com/cyberbotics/webots/releases/download/${WEBOTS_VERSION}/${WEBOTS_PACKAGE} -O /tmp/webots.deb > /dev/null
 apt install -y /tmp/webots.deb xvfb > /dev/null
 
 # OpenSSL patch for ubuntu 22
